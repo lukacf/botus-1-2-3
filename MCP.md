@@ -5,36 +5,31 @@ The spreadsheet engine, MCP relay and agent manual live in this package.
 Meta owns workbook persistence and current agent access. There is no
 second Botus database.
 
-Integration uses the
-published Meerkat `=0.9.14` and `meerkat-meta =0.9.14` crates with
-`extension-state`. The host and Botus must use the same native and Meta
-versions so their runtime types agree. `Cargo.toml` records the
-selections; the coordinated `Cargo.lock` is required for locked installation.
-The consuming application does not need a native Git patch table.
+Botus 0.1.2 uses the published Meerkat `=0.9.28` crates and
+`meerkat-meta =0.9.28` with `extension-state`. The host and Botus must use
+the same versions so their runtime types agree. `Cargo.toml` records the
+pins. Use the accompanying `Cargo.lock` for locked installation.
 
-Botus targets 0.9.x hosts. Earlier development builds used 0.8 storage and
-continuity schema domains; opening those stores with 0.9 is not a supported
-migration. Start this version with a fresh 0.9 host state directory, and keep
-any existing development stores intact.
+For existing 0.9.x hosts, check the [version and upgrade notes](README.md#status-and-installation)
+before changing the host and relay together. Earlier 0.8 development stores
+have no supported migration to 0.9. Keep those stores intact and start with
+a fresh 0.9 host state directory.
 
 ## Install the package
 
-Install the executable for Core/Meta 0.9.14 with Rust 1.97 or later:
+Install the executable for Core and Meta 0.9.28 with Rust 1.97 or later.
 
 ```sh
-cargo install botus-1-2-3 --version 0.1.1 --locked --features mcp
+cargo install botus-1-2-3 --version 0.1.2 --locked --features mcp
 ```
 
-Unpack the [0.1.1 plugin archive](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.1)
-into a new plugin directory. From a source checkout, the equivalent commands are:
+Unpack the [0.1.2 plugin archive](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.2)
+into a new plugin directory. From a source checkout, use these commands.
 
 ```sh
 ./scripts/repo-cargo install --locked --path . --features mcp
 python3 scripts/install-plugin-assets /your/plugin-directory/botus-1-2-3
 ```
-
-Botus 0.1.0 retains its original Core/Meta 0.9.3 dependencies. Botus 0.1.1
-and its host must both use Core/Meta 0.9.14.
 
 The package contains `plugin.json`, `mcp.json` and the complete `skills/`
 directory. The executable must be on the host's PATH.

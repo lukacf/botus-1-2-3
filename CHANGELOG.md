@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.2
+
+- Update the optional native and MCP integrations to Meerkat Core and Meta 0.9.28.
+- Upgrade the host and relay together. See the [upgrade notes](README.md#status-and-installation) for shared stores.
+
 ## 0.1.1
 
 - Update the optional host integration to published Core 0.9.14 and Meta 0.9.14.

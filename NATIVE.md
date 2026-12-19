@@ -1,22 +1,23 @@
 # The filing cabinet belongs to the host
 
 The optional `meta` feature supplies exactly two tools: `botus_read` and
-`botus_apply`. The default crate uses only Serde and Serde JSON. Native integration uses the published
-Meerkat `=0.9.14` and `meerkat-meta =0.9.14` crates with `extension-state`.
+`botus_apply`. The default crate uses only Serde and Serde JSON. Native
+integration uses the published Meerkat `=0.9.28` crates and
+`meerkat-meta =0.9.28` with `extension-state`.
 
 Use the same native and Meta versions as
 [Cargo.toml](Cargo.toml) in the consuming host so their runtime types agree.
 The coordinated `Cargo.lock` must resolve that dependency set. The consuming
 application does not need a native Git patch table.
 
-For the 0.9.14 integration, add Botus 0.1.1 to the host:
+Add Botus 0.1.2 to the host's dependencies.
 
 ```toml
-botus-1-2-3 = { version = "=0.1.1", features = ["meta"] }
+botus-1-2-3 = { version = "=0.1.2", features = ["meta"] }
 ```
 
-Botus 0.1.0 retains its original Core/Meta 0.9.3 dependencies. Upgrade the
-host and Botus together so their runtime types agree.
+Review the [version and upgrade notes](README.md#status-and-installation)
+before upgrading an existing host.
 
 ## Host registration
 
