@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.3
+
+- Pin the optional native and MCP integrations to Meerkat Core and Meta 0.9.29.
+- Match the host and relay versions using the [upgrade notes](README.md#status-and-installation).
+
 ## 0.1.2
 
 - Update the optional native and MCP integrations to Meerkat Core and Meta 0.9.28.

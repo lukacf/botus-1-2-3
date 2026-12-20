@@ -2,18 +2,18 @@
 
 The optional `meta` feature supplies exactly two tools: `botus_read` and
 `botus_apply`. The default crate uses only Serde and Serde JSON. Native
-integration uses the published Meerkat `=0.9.28` crates and
-`meerkat-meta =0.9.28` with `extension-state`.
+integration uses the published Meerkat `=0.9.29` crates and
+`meerkat-meta =0.9.29` with `extension-state`.
 
 Use the same native and Meta versions as
 [Cargo.toml](Cargo.toml) in the consuming host so their runtime types agree.
 The coordinated `Cargo.lock` must resolve that dependency set. The consuming
 application does not need a native Git patch table.
 
-Add Botus 0.1.2 to the host's dependencies.
+Add Botus 0.1.3 to the host's dependencies.
 
 ```toml
-botus-1-2-3 = { version = "=0.1.2", features = ["meta"] }
+botus-1-2-3 = { version = "=0.1.3", features = ["meta"] }
 ```
 
 Review the [version and upgrade notes](README.md#status-and-installation)

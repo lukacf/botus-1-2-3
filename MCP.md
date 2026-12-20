@@ -5,8 +5,8 @@ The spreadsheet engine, MCP relay and agent manual live in this package.
 Meta owns workbook persistence and current agent access. There is no
 second Botus database.
 
-Botus 0.1.2 uses the published Meerkat `=0.9.28` crates and
-`meerkat-meta =0.9.28` with `extension-state`. The host and Botus must use
+Botus 0.1.3 uses the published Meerkat `=0.9.29` crates and
+`meerkat-meta =0.9.29` with `extension-state`. The host and Botus must use
 the same versions so their runtime types agree. `Cargo.toml` records the
 pins. Use the accompanying `Cargo.lock` for locked installation.
 
@@ -17,13 +17,13 @@ a fresh 0.9 host state directory.
 
 ## Install the package
 
-Install the executable for Core and Meta 0.9.28 with Rust 1.97 or later.
+Install the executable for Core and Meta 0.9.29 with Rust 1.97 or later.
 
 ```sh
-cargo install botus-1-2-3 --version 0.1.2 --locked --features mcp
+cargo install botus-1-2-3 --version 0.1.3 --locked --features mcp
 ```
 
-Unpack the [0.1.2 plugin archive](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.2)
+Unpack the [0.1.3 plugin archive](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.3)
 into a new plugin directory. From a source checkout, use these commands.
 
 ```sh

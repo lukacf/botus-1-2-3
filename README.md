@@ -20,7 +20,7 @@ Botus is available on [crates.io](https://crates.io/crates/botus-1-2-3)
 under **MIT OR Apache-2.0**, at your option. Rust 1.97 or later is required.
 The default Rust build provides the standalone spreadsheet engine.
 
-Botus **0.1.2** pins Meerkat Core and Meta **0.9.28** in
+Botus **0.1.3** pins Meerkat Core and Meta **0.9.29** in
 [Cargo.toml](Cargo.toml). Use the same versions in the host.
 The optional `meta` feature provides native tool registration. The `mcp`
 feature includes it and adds the stdio MCP relay.
@@ -28,23 +28,31 @@ feature includes it and adds the stdio MCP relay.
 Install the relay from crates.io.
 
 ```sh
-cargo install botus-1-2-3 --version 0.1.2 --locked --features mcp
+cargo install botus-1-2-3 --version 0.1.3 --locked --features mcp
 ```
 
 To install from this checkout instead, use
 `./scripts/repo-cargo install --path . --locked --features mcp`.
 
-The [0.1.2 release](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.2)
+The [0.1.3 release](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.3)
 includes the portable plugin and complete skill bundle.
 For installation and host setup, follow [MCP.md](MCP.md). Agents need a
 configured host for persistent storage and authenticated access; the skill
 and executable alone do not provide those services.
 
-Botus 0.1.1 uses Core and Meta 0.9.14. Botus 0.1.0 uses 0.9.3.
-Before upgrading an existing host, follow the
-[Meerkat upgrade guide](https://github.com/lukacf/meerkat/blob/v0.9.28/docs/guides/upgrading.mdx).
-For a shared WorkGraph store, stop writers, back up the store with its files
-and configuration, and upgrade all readers and writers together.
+For an existing host, back up state, files and configuration together.
+Upgrade the host and relay together, including any Meta gateway and SDKs.
+If several processes share a WorkGraph store, stop writers before backup
+and upgrade every reader and writer before resuming. Review the
+[Meerkat upgrade guide](https://github.com/lukacf/meerkat/blob/v0.9.29/docs/guides/upgrading.mdx)
+for the Rust API changes and any releases you skipped.
+
+| Botus | Meerkat Core and Meta |
+| --- | --- |
+| 0.1.3 | 0.9.29 |
+| 0.1.2 | 0.9.28 |
+| 0.1.1 | 0.9.14 |
+| 0.1.0 | 0.9.3 |
 
 The companion [agent skill](skills/botus-1-2-3/SKILL.md) contains the complete
 functional reference, with separate chapters for
