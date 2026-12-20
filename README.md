@@ -18,33 +18,33 @@ copying, sorting and bounded reads.
 
 Botus is available on [crates.io](https://crates.io/crates/botus-1-2-3)
 under **MIT OR Apache-2.0**, at your option. Rust 1.97 or later is required.
-The default Rust build provides
-the standalone spreadsheet engine; the optional `mcp` feature adds the MCP
-server and host integration.
+The default Rust build provides the standalone spreadsheet engine.
 
-Botus targets **Meerkat 0.9.x**. The host integration pins the published
-Meerkat **0.9.14** and Meerkat Meta **0.9.14** crates in
-[Cargo.toml](Cargo.toml). Use that same dependency set in the host.
-The optional `meta` feature provides native tool registration; `mcp` includes
-it and adds the stdio MCP relay. No 0.8 runtime or Git dependency is required.
+Botus **0.1.2** pins Meerkat Core and Meta **0.9.28** in
+[Cargo.toml](Cargo.toml). Use the same versions in the host.
+The optional `meta` feature provides native tool registration. The `mcp`
+feature includes it and adds the stdio MCP relay.
 
-Install the relay for Core/Meta 0.9.14:
+Install the relay from crates.io.
 
 ```sh
-cargo install botus-1-2-3 --version 0.1.1 --locked --features mcp
+cargo install botus-1-2-3 --version 0.1.2 --locked --features mcp
 ```
 
 To install from this checkout instead, use
 `./scripts/repo-cargo install --path . --locked --features mcp`.
 
-The [0.1.1 release](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.1)
+The [0.1.2 release](https://github.com/lukacf/botus-1-2-3/releases/tag/v0.1.2)
 includes the portable plugin and complete skill bundle.
 For installation and host setup, follow [MCP.md](MCP.md). Agents need a
 configured host for persistent storage and authenticated access; the skill
 and executable alone do not provide those services.
 
-Earlier Botus 0.1.0 installations retain their Core/Meta 0.9.3 dependencies.
-Upgrade the consuming host to the matching runtime pair when upgrading Botus.
+Botus 0.1.1 uses Core and Meta 0.9.14. Botus 0.1.0 uses 0.9.3.
+Before upgrading an existing host, follow the
+[Meerkat upgrade guide](https://github.com/lukacf/meerkat/blob/v0.9.28/docs/guides/upgrading.mdx).
+For a shared WorkGraph store, stop writers, back up the store with its files
+and configuration, and upgrade all readers and writers together.
 
 The companion [agent skill](skills/botus-1-2-3/SKILL.md) contains the complete
 functional reference, with separate chapters for
